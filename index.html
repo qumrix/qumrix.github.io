@@ -1,0 +1,222 @@
+
+<link rel="stylesheet" href="style.css">
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">Q</div>
+      <div>
+        <h1 id="restaurantName">QUMRIX</h1>
+        <p>RESTAURANT MENU</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="qrOpenBtn" aria-label="Show QR code">▦ QR</button>
+      <button class="owner-btn" id="ownerBtn">Owner mode</button>
+    </div>
+  </header>
+
+  
+<section class="hero">
+  <span class="eyebrow">WELCOME TO QUMRIX</span>
+  <h2>Exceptional food.<br><span>Memorable moments.</span></h2>
+  <p>Discover delicious meals, freshly prepared with passion and served with care.</p>
+  <div class="hero-meta">
+    <span>● Freshly prepared</span>
+    <span>•</span>
+    <span>Wolaita Sodo, Ethiopia</span>
+  </div>
+</section>
+  
+
+  <main class="content">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">OUR MENU</span>
+        <h2>Discover something delicious</h2>
+      </div>
+      <span class="currency-tag">Prices in ETB</span>
+    </div>
+
+    <label class="search-box">
+      <span>⌕</span>
+      <input id="searchInput" type="search" placeholder="Search dishes..." autocomplete="off">
+    </label>
+
+
+<div class="category-list" id="categoryList">
+  <button class="category active" data-category="All">All</button>
+  <button class="category" data-category="Ethiopian">Ethiopian</button>
+  <button class="category" data-category="International">International</button>
+  <button class="category" data-category="Breakfast">Breakfast</button>
+  <button class="category" data-category="Drinks">Drinks</button>
+  <button class="category" data-category="Desserts">Desserts</button>
+</div>
+
+
+    <div class="menu-info">
+      <span id="resultsCount">Our menu</span>
+      <span>ETB <span class="dot">•</span> Ethiopian Birr</span>
+    </div>
+
+    <section class="menu-grid" id="menuGrid" aria-live="polite"></section>
+
+    <div class="empty-state hidden" id="emptyState">
+      <div>⌕</div>
+      <h3>No dishes found</h3>
+      <p>Try another search or category.</p>
+    </div>
+
+    <section class="about-card">
+      <span class="eyebrow">A LITTLE ABOUT US</span>
+      <h2>Made fresh. Served with warmth.</h2>
+      <p>We believe good food brings people together. Thank you for visiting our menu.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong id="footerName">QUMRIX</strong>
+    <p>Digital menu experience</p>
+    <small>© <span id="year"></span> All rights reserved.</small>
+  </footer>
+</div>
+
+<!-- Dish details -->
+<div class="modal hidden" id="dishModal">
+  <div class="modal-backdrop" data-close="dishModal"></div>
+  <div class="modal-panel">
+    <button class="close-btn" data-close="dishModal" aria-label="Close">×</button>
+    <div id="dishDetails"></div>
+  </div>
+</div>
+
+<!-- Owner dashboard -->
+<div class="modal hidden" id="ownerModal">
+  <div class="modal-backdrop" data-close="ownerModal"></div>
+  <div class="modal-panel owner-panel">
+    <button class="close-btn" data-close="ownerModal" aria-label="Close">×</button>
+    <span class="eyebrow">RESTAURANT MANAGEMENT</span>
+    <h2>Owner dashboard</h2>
+    <p class="muted">Changes are saved in this browser.</p>
+
+<!-- Restaurant Settings -->
+<div class="restaurant-settings">
+  <div class="owner-list-heading">
+    <h3>Restaurant settings</h3>
+  </div>
+
+  <form id="restaurantForm" class="dish-form">
+
+    <label>Restaurant name
+      <input id="settingName" type="text"
+        maxlength="60" placeholder="Your restaurant name" required>
+    </label>
+
+    <label>Restaurant logo (optional)
+      <input id="restaurantLogo" type="file" accept="image/*">
+    </label>
+
+    <label>Phone number
+      <input id="settingPhone" type="tel"
+        placeholder="+251 9XX XXX XXX">
+    </label>
+
+    <label>Restaurant location
+      <input id="settingLocation" type="text"
+        placeholder="Wolaita Sodo, Ethiopia">
+    </label>
+
+    <label>Opening hours
+      <input id="settingHours" type="text"
+        placeholder="Every day, 8:00 AM – 10:00 PM">
+    </label>
+
+    <label>About the restaurant
+      <textarea id="settingAbout" rows="3"
+        maxlength="300"
+        placeholder="Tell customers about your restaurant..."></textarea>
+    </label>
+
+    <button class="primary-btn" type="submit">
+      Save restaurant settings
+    </button>
+
+  </form>
+</div>
+<!-- End Restaurant Settings -->
+    
+    <form id="dishForm" class="dish-form">
+      <input type="hidden" id="dishId">
+      <label>Dish name
+        <input id="dishName" required maxlength="60" placeholder="e.g. Special Tibs">
+      </label>
+      <label>Description
+        <textarea id="dishDescription" rows="3" maxlength="220" placeholder="Describe the dish..." required></textarea>
+      </label>
+      <div class="form-row">
+        <label>Price (ETB)
+          <input id="dishPrice" type="number" min="1" step="1" required placeholder="350">
+        </label>
+        <label>Category
+          <select id="dishCategory">
+  <option>Ethiopian</option>
+  <option>International</option>
+  <option>Breakfast</option>
+  <option>Drinks</option>
+  <option>Desserts</option>
+</select>
+        </label>
+      </div>
+<label>Food Photo (optional)
+  <input
+    id="dishImage"
+    type="file"
+    accept="image/*"
+  >
+</label>
+      <div class="form-actions">
+        <button class="primary-btn" type="submit" id="saveDishBtn">Add dish</button>
+        <button class="secondary-btn hidden" type="button" id="cancelEditBtn">Cancel edit</button>
+      </div>
+    </form>
+
+    <div class="owner-list-heading">
+      <h3>Manage menu</h3>
+      <span id="ownerDishCount"></span>
+    </div>
+    <div id="ownerDishList" class="owner-dish-list"></div>
+    <button class="secondary-btn full-btn" id="exitOwnerBtn">Exit owner mode</button>
+  </div>
+</div>
+
+<!-- QR code -->
+<div class="modal hidden" id="qrModal">
+  <div class="modal-backdrop" data-close="qrModal"></div>
+  <div class="modal-panel qr-panel">
+    <button class="close-btn" data-close="qrModal" aria-label="Close">×</button>
+    <span class="eyebrow">SCAN TO VIEW OUR MENU</span>
+    <h2>Digital menu QR</h2>
+    <p class="muted">Choose a table number, then scan the QR code to open this menu link.</p>
+    <label class="table-select">Table number
+      <select id="tableSelect">
+        <option value="1">Table 1</option>
+        <option value="2">Table 2</option>
+        <option value="3">Table 3</option>
+        <option value="4">Table 4</option>
+        <option value="5">Table 5</option>
+        <option value="6">Table 6</option>
+        <option value="7">Table 7</option>
+        <option value="8">Table 8</option>
+      </select>
+    </label>
+    <div id="qrCanvas" class="qr-canvas"></div>
+    <p class="qr-link" id="qrLink"></p>
+    <button class="primary-btn full-btn" id="copyLinkBtn">Copy menu link</button>
+    <p class="tiny-note">QR codes work when this page has a public URL. A CodePen editor preview may not be the final customer link.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="script.js"></script>
